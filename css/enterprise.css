@@ -1,0 +1,155 @@
+/* ============================================================
+   enterprise.css — 企业版专属样式
+   登录 / 会话状态 / 真实能力提示 / 合规校验 / 模型生成状态
+   ============================================================ */
+
+/* ---------- 顶栏状态 ---------- */
+.sync-chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:650;color:var(--green);background:var(--green-bg);border:1px solid var(--green-line);padding:5px 10px;border-radius:20px;white-space:nowrap;cursor:pointer;user-select:none}
+.sync-chip .sync-dot{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px rgba(21,128,61,.13)}
+.sync-chip.busy{color:var(--blue-700);background:var(--blue-50);border-color:var(--blue-200)}
+.sync-chip.busy .sync-dot{animation:wb-pulse 1s infinite}
+.sync-chip.err{color:var(--red);background:var(--red-bg);border-color:var(--red-line)}
+.ent-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--blue-700);background:var(--blue-50);border:1px solid var(--blue-100);padding:5px 9px;border-radius:20px;white-space:nowrap}
+.pop-item.danger{color:var(--red)}
+.pop-item.danger:hover{background:var(--red-bg)}
+
+/* ---------- 真实能力提示条 ---------- */
+.real-banner{display:flex;align-items:flex-start;gap:9px;background:linear-gradient(90deg,#f0fdf4,#f2f7ff);border:1px solid var(--green-line);border-radius:8px;padding:10px 12px;font-size:11.5px;color:var(--ink-600);margin-bottom:14px;line-height:1.65}
+.real-banner b{color:var(--green)}
+.real-banner .rb-icon{color:var(--green);flex-shrink:0;margin-top:1px;display:flex}
+
+/* ---------- 程序化合规校验 ---------- */
+.compliance{border-radius:8px;padding:9px 12px;font-size:11.5px;margin-bottom:14px;line-height:1.65;border:1px solid}
+.compliance.ok{background:var(--green-bg);border-color:var(--green-line);color:var(--green)}
+.compliance.warn{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber)}
+.compliance.bad{background:var(--red-bg);border-color:var(--red-line);color:var(--red)}
+.compliance b{font-weight:750}
+.compliance .ci{margin-top:3px;font-size:11px}
+.compliance.ok .flex{align-items:center}
+
+/* ---------- 模型生成中状态条 ---------- */
+#ai-working-root{position:fixed;right:22px;bottom:22px;z-index:200;pointer-events:none}
+.ai-working{display:flex;align-items:center;gap:10px;background:var(--ink-900);color:#fff;padding:11px 16px;border-radius:10px;font-size:12px;font-weight:600;box-shadow:var(--shadow-lg)}
+.ai-spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.28);border-top-color:#fff;animation:wb-spin .7s linear infinite}
+@keyframes wb-spin{to{transform:rotate(360deg)}}
+@keyframes wb-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.bubble.streaming{white-space:pre-wrap;border-color:var(--blue-200);box-shadow:0 0 0 3px rgba(37,99,235,.07)}
+.bubble.streaming:after{content:'▋';color:var(--blue-500);animation:wb-pulse .8s infinite;margin-left:2px}
+
+/* ---------- 登录 / 授权等待 / 启动失败 ---------- */
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 16px;background:radial-gradient(1000px 600px at 15% -10%,#e6efff,transparent),radial-gradient(900px 500px at 100% 100%,#eaf6ff,transparent),var(--bg)}
+.auth-card{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:30px 30px 26px}
+.auth-brand{display:flex;align-items:center;gap:10px;margin-bottom:24px}
+.auth-brand .brand-mark{width:36px;height:36px;font-size:19px}
+.auth-brand .brand-name{font-size:14.5px;font-weight:750;color:var(--ink-900)}
+.auth-brand .brand-sub{font-size:10.5px;color:var(--ink-400)}
+.auth-badge{display:inline-flex;align-items:center;font-size:11px;font-weight:700;color:var(--blue-700);background:var(--blue-50);border:1px solid var(--blue-100);border-radius:20px;padding:4px 11px;margin-bottom:14px}
+.auth-title{font-size:20px;font-weight:750;color:var(--ink-900);letter-spacing:-.3px;margin-bottom:8px}
+.auth-desc{font-size:12.2px;color:var(--ink-500);line-height:1.7;margin-bottom:22px}
+.auth-input{width:100%;height:40px}
+.auth-row{display:flex;gap:8px;margin-top:10px}
+.auth-row .auth-input{flex:1}
+.auth-row .btn{height:40px;flex-shrink:0}
+.auth-msg{min-height:20px;font-size:11.5px;margin:10px 0;color:var(--ink-500)}
+.auth-msg.ok{color:var(--green)}
+.auth-msg.err{color:var(--red)}
+.auth-foot{font-size:10.5px;color:var(--ink-400);line-height:1.65;margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.auth-loading{text-align:center;padding:44px 30px}
+.auth-loading .auth-brand{justify-content:center}
+.spinner{width:30px;height:30px;border-radius:50%;border:3px solid var(--blue-100);border-top-color:var(--blue-600);animation:wb-spin .8s linear infinite;margin:6px auto 18px}
+.auth-hint{font-size:12px;color:var(--ink-500)}
+
+/* ---------- 数据管理 ---------- */
+.data-actions{display:flex;flex-wrap:wrap;gap:10px}
+.cap-grid.mt14{margin-top:14px}
+.cap-card ul li{font-size:11.5px;line-height:1.7}
+
+/* ---------- 真实能力来源标签（覆盖 Demo 阶段的紫色 mock 视觉） ---------- */
+.real-tag{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;color:var(--green);background:var(--green-bg);border:1px solid var(--green-line);border-radius:5px;padding:1px 7px;white-space:nowrap;line-height:1.7}
+.real-tag svg{width:11px;height:11px}
+.mock-tag{color:var(--green);background:var(--green-bg);border-color:var(--green-line)}
+.mock-tag svg{width:11px;height:11px}
+.mock-banner{background:linear-gradient(90deg,#f0fdf4,#f2f7ff);border-color:var(--green-line)}
+.mock-banner b{color:var(--green)}
+
+/* ============================================================
+   真实产品知识验证 / 功能分组导航 / RAG 可核对链路
+   ============================================================ */
+
+/* ---------- 首页：跨模块团队待办 ---------- */
+.pt-wrap{margin-top:16px;background:var(--surface);border:1px solid var(--green-line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.pt-head{display:flex;align-items:center;gap:10px;padding:11px 14px;background:linear-gradient(90deg,#f0fdf4,#f5f8ff);border-bottom:1px solid var(--line-soft)}
+.pt-head>svg{color:var(--green);flex-shrink:0}
+.pt-head b{font-size:12.5px;color:var(--ink-900)}
+.pt-list{padding:4px 8px}
+.pt-item{display:flex;align-items:center;gap:9px;padding:9px 8px;border-bottom:1px dashed var(--line-soft);cursor:pointer;border-radius:6px}
+.pt-item:last-child{border-bottom:0}
+.pt-item:hover{background:var(--surface-2)}
+.pt-ic{width:26px;height:26px;border-radius:7px;background:var(--blue-50);color:var(--blue-600);display:grid;place-items:center;flex-shrink:0}
+.pt-foot{padding:8px 14px;font-size:10.5px;color:var(--ink-400);background:var(--surface-2);border-top:1px solid var(--line-soft);line-height:1.55}
+
+/* ---------- 问答页：可核对的检索链路 ---------- */
+.rag-details{margin:0 0 12px;border:1px solid var(--blue-100);border-radius:8px;background:var(--blue-50);overflow:hidden}
+.rag-details summary{cursor:pointer;font-size:11px;font-weight:700;color:var(--blue-700);padding:8px 10px;list-style:none}
+.rag-details summary::-webkit-details-marker{display:none}
+.rag-details summary:before{content:'▸ ';font-size:10px}
+.rag-details[open] summary:before{content:'▾ '}
+.rag-trace{padding:2px 8px 8px}
+.rag-trace.empty{font-size:11px;color:var(--amber);padding:8px}
+.rag-trace .rt-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:10px;color:var(--ink-400);padding:4px 2px 8px}
+.rag-trace .rt-head b{font-size:10.5px;color:var(--ink-600)}
+.rag-trace .rt-row{display:flex;gap:8px;background:#fff;border:1px solid var(--line-soft);border-radius:7px;padding:8px;margin-bottom:6px}
+.rag-trace .rt-idx{width:18px;height:18px;flex-shrink:0;border-radius:5px;background:var(--blue-600);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center}
+.rag-trace .rt-main{min-width:0;flex:1}
+.rag-trace .rt-title{font-size:11px;font-weight:700;color:var(--ink-900);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rag-trace .rt-src{font-size:9px;font-weight:700;color:var(--ink-400);background:var(--surface-2);border-radius:4px;padding:1px 5px}
+.rag-trace .rt-src.ok{color:var(--green);background:var(--green-bg)}
+.rag-trace .rt-score{font-size:9.5px;color:var(--blue-700);background:var(--blue-50);border-radius:4px;padding:1px 5px}
+.rag-trace .rt-text{font-size:10.5px;color:var(--ink-600);line-height:1.55;margin:5px 0}
+.rag-trace .rt-link{font-size:10px;color:var(--blue-600);text-decoration:none}
+.rag-trace .rt-link:hover{text-decoration:underline}
+.rag-trace .rt-link.muted{color:var(--ink-400)}
+
+/* ---------- 引用卡与来源清单 ---------- */
+.ref-source{font-size:10px;color:var(--ink-400);margin-top:8px;padding-top:7px;border-top:1px dashed var(--line-soft);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.ref-source.ok{color:var(--green)}
+.ref-source svg{width:11px;height:11px}
+.ref-source a{color:var(--blue-600);text-decoration:none;font-weight:600}
+.ref-source a:hover{text-decoration:underline}
+.src-row{padding:8px 0;border-bottom:1px dashed var(--line-soft)}
+.src-row:last-of-type{border-bottom:0}
+.src-row a{font-size:11.5px;font-weight:650;color:var(--blue-600);text-decoration:none}
+.src-row a:hover{text-decoration:underline}
+.src-row .tiny{margin-top:2px}
+
+
+/* ---------- 启动 / 连接失败页（沿用 auth-wrap 布局） ---------- */
+.field-label.mt12{margin-top:12px}
+
+
+/* ============================================================
+   Listing Optimizer：自检面板 / 变体配置 / Rufus 说明
+   ============================================================ */
+.lst-variation{border:1px solid var(--line);border-radius:8px;background:var(--surface-2);padding:12px 14px}
+.lst-variation .form-grid{gap:10px}
+.lst-variation .textarea{min-height:62px}
+.lst-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.lst-stat{border:1px solid var(--line);border-radius:7px;padding:9px 11px;background:var(--surface-2);display:flex;flex-direction:column;gap:4px}
+.lst-stat span{font-size:11px;color:var(--ink-500)}
+.lst-stat b{font-size:13px;color:var(--ink-900);font-weight:700;font-variant-numeric:tabular-nums}
+.lst-checks{display:flex;flex-direction:column;gap:5px;max-height:260px;overflow:auto}
+.lst-check{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.6;padding:6px 9px;border-radius:6px;border:1px solid var(--line-soft);background:var(--surface-2)}
+.lst-check.error{background:var(--red-bg);border-color:var(--red-line);color:var(--red)}
+.lst-check.warn{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber)}
+.lst-check.info{background:var(--blue-50);border-color:var(--blue-100);color:var(--blue-800)}
+.lst-check.ok{background:var(--green-bg);border-color:var(--green-line);color:var(--green)}
+.lst-ck-tag{flex:0 0 auto;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:4px;background:rgba(0,0,0,.055)}
+.lst-ck-sec{flex:0 0 auto;font-weight:700;opacity:.85}
+.lst-audit-empty{font-size:12px;color:var(--ink-500);padding:8px 0}
+.lst-note{display:flex;gap:8px;align-items:flex-start;margin-top:12px;padding:9px 11px;border-radius:7px;background:var(--blue-50);border:1px solid var(--blue-100);color:var(--blue-800);font-size:11.5px;line-height:1.7}
+.lst-note svg{flex:0 0 auto;margin-top:2px;color:var(--blue-600)}
+.lst-result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lst-result-block{border:1px solid var(--line);border-radius:7px;padding:11px 13px;background:var(--surface-2)}
+.lst-result-block ul{margin:0;padding-left:17px;display:flex;flex-direction:column;gap:4px}
+.lst-result-block li{font-size:12px;line-height:1.65;color:var(--ink-700)}
+@media(max-width:1100px){.lst-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.lst-result-grid{grid-template-columns:1fr}}
